@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray.UrbanGroup | Real Estate Luxury</title>
+    <meta name="description" content="Asesoría en Compra y Venta de Inmuebles. Inversiones Seguras con Raymundo Reyes.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#1a1a1a',
+                            gold: '#C5A059',
+                            goldlight: '#E5C585',
+                            gray: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f8f8;
+            color: #1a1a1a;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: #C5A059;
+        }
+        
+        .bg-gold {
+            background-color: #C5A059;
+        }
+
+        .border-gold {
+            border-color: #C5A059;
+        }
+
+        .hover-text-gold:hover {
+            color: #C5A059;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #C5A059 0%, #a68545 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        
+        .carousel-nav:hover {
+            background: rgba(197, 160, 89, 0.9);
+        }
+
+        .carousel-prev { left: 0; }
+        .carousel-next { right: 0; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #C5A059;
+        }
+
+        /* Floating WhatsApp */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <img src="https://i.postimg.cc/Qd5bbJcX/logo.jpg" alt="Ray.UrbanGroup Logo" class="h-12 w-auto rounded-md shadow-sm border border-brand-gold/30">
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 text-white font-medium text-sm tracking-wide">
+                <a href="#inicio" class="hover:text-brand-gold transition-colors">INICIO</a>
+                <a href="#propiedades" class="hover:text-brand-gold transition-colors">PROPIEDADES</a>
+                <a href="#contacto" class="hover:text-brand-gold transition-colors">CONTACTO</a>
+                <a href="https://wa.me/18099868889" target="_blank" class="px-5 py-2 border border-brand-gold text-brand-gold rounded hover:bg-brand-gold hover:text-white transition-all">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-800">
+            <a href="#inicio" class="block py-3 px-6 text-white hover:bg-gray-800">INICIO</a>
+            <a href="#propiedades" class="block py-3 px-6 text-white hover:bg-gray-800">PROPIEDADES</a>
+            <a href="#contacto" class="block py-3 px-6 text-white hover:bg-gray-800">CONTACTO</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen min-h-[600px] flex items-center justify-center text-center px-4 overflow-hidden">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600596542815-27b88e31e3d7?q=80&w=2674&auto=format&fit=crop" alt="Luxury Home Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-white mt-16">
+            <div class="mb-6 inline-block border-b-2 border-brand-gold pb-2">
+                <span class="text-brand-gold uppercase tracking-[0.3em] text-sm font-semibold">Real Estate Agent</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">Raymundo Reyes</h1>
+            <p class="text-xl md:text-2xl text-gray-200 font-light mb-2">Asesoría en Compra y Venta de Inmuebles 🏡</p>
+            <p class="text-lg md:text-xl text-brand-gold font-medium mb-8">Inversiones Seguras 💥💯</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/18099868889" target="_blank" class="btn-primary px-8 py-4 rounded-full font-bold text-lg shadow-lg flex items-center gap-3">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    Escríbeme por WhatsApp
+                </a>
+                <a href="mailto:Rayreyes@urbangroup.do" class="px-8 py-4 border border-white/30 hover:border-white hover:bg-white/10 rounded-full font-medium text-white transition-all backdrop-blur-sm">
+                    Rayreyes@urbangroup.do
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="py-10 bg-white shadow-lg relative z-20 -mt-8 mx-4 md:mx-10 lg:mx-20 rounded-xl border border-gray-100">
+        <div class="container mx-auto px-6">
+            <h3 class="text-center font-serif text-2xl mb-8 text-brand-dark">Encuentra tu propiedad ideal</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="relative">
+                    <label class="block text-xs uppercase text-gray-500 font-semibold mb-1 ml-1">Zona</label>
+                    <select id="filter-zone" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-gold">
+                        <option value="all">Todas las zonas</option>
+                        <option value="Cap Cana">Cap Cana</option>
+                        <option value="Juan Dolio">Juan Dolio</option>
+                        <option value="Samaná">Samaná</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <label class="block text-xs uppercase text-gray-500 font-semibold mb-1 ml-1">Tipo</label>
+                    <select id="filter-type" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-gold">
+                        <option value="all">Todos los tipos</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Apartamento">Apartamento</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <label class="block text-xs uppercase text-gray-500 font-semibold mb-1 ml-1">Habitaciones</label>
+                    <select id="filter-rooms" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-gold">
+                        <option value="all">Cualquier cantidad</option>
+                        <option value="2">2 Habitaciones</option>
+                        <option value="5">5+ Habitaciones</option>
+                    </select>
+                </div>
+                <div class="relative flex items-end">
+                    <button id="btn-search" class="w-full p-3 bg-brand-dark text-white rounded-lg hover:bg-black transition-colors font-medium">
+                        <i class="fas fa-search mr-2"></i> Buscar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="propiedades" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-dark mb-4">Propiedades Exclusivas</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Selección curada de oportunidades de inversión y estilo de vida de lujo en República Dominicana.</p>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="properties-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                <!-- Javascript will inject properties here -->
+            </div>
+            
+            <div id="no-results" class="hidden text-center py-20">
+                <div class="text-6xl text-gray-300 mb-4"><i class="far fa-folder-open"></i></div>
+                <h3 class="text-2xl font-bold text-gray-400">No se encontraron propiedades con esos filtros</h3>
+                <button onclick="resetFilters()" class="mt-4 text-brand-gold font-semibold underline">Ver todas las propiedades</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contacto" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold opacity-10 rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold opacity-5 rounded-full transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-serif mb-6">¿Listo para invertir?</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto">Recibe asesoría personalizada para encontrar la propiedad que se ajusta a tus sueños y presupuesto.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                <div class="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 w-full max-w-sm hover:border-brand-gold/50 transition-colors">
+                    <i class="fas fa-envelope text-brand-gold text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Email</h3>
+                    <a href="mailto:Rayreyes@urbangroup.do" class="text-gray-300 hover:text-white">Rayreyes@urbangroup.do</a>
+                </div>
+                
+                <div class="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 w-full max-w-sm hover:border-brand-gold/50 transition-colors">
+                    <i class="fab fa-whatsapp text-brand-gold text-3xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">WhatsApp</h3>
+                    <a href="https://wa.me/18099868889" target="_blank" class="text-gray-300 hover:text-white">+1 (809) 986-8889</a>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <a href="https://wa.me/18099868889" class="btn-primary px-10 py-4 rounded-full font-bold text-lg inline-flex items-center gap-3">
+                    Contactar Ahora <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-500 py-10 border-t border-gray-900">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <img src="https://i.postimg.cc/Qd5bbJcX/logo.jpg" alt="Logo Footer" class="h-10 opacity-80 grayscale hover:grayscale-0 transition-all">
+                <p class="text-sm mt-2">© 2024 Ray.UrbanGroup. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-brand-gold transition-colors"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/18099868889?text=Hola%20Ray,%20estoy%20interesado%20en%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20propiedades." target="_blank" class="floating-wa" title="Escríbeme por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Property Data
+        const properties = [
+            {
+                id: 1,
+                title: "Villa de Lujo en Cap Cana",
+                location: "Caletón – Cap Cana",
+                zone: "Cap Cana",
+                type: "Villa",
+                price: "Consultar Precio", // Implied high value
+                priceValue: 9999999, // For sorting/filtering logic
+                beds: 5,
+                baths: 6,
+                area: "1200 m²",
+                parking: 4,
+                description: "🌴✨ Descubre el Paraíso en Cap Cana ✨🌴. Totalmente amueblada, ubicada en la zona exclusiva de Caletón.",
+                features: ["Totalmente amueblada", "Piscina Privada", "Seguridad 24/7", "Acceso a Playa"],
+                paymentPlan: null, // Special case for Featured
+                images: [
+                    "https://i.postimg.cc/j5Cn8RBQ/1.jpg",
+                    "https://i.postimg.cc/Pxcp9Bkp/2.jpg",
+                    "https://i.postimg.cc/fLFtp6hS/3.jpg",
+                    "https://i.postimg.cc/XJhGmT0y/4.jpg",
+                    "https://i.postimg.cc/3R64VPHG/5.jpg",
+                    "https://i.postimg.cc/cHjg2VNf/6.jpg"
+                ],
+                featured: true,
+                cta: "Contáctame por WhatsApp y hagamos este sueño realidad"
+            },
+            {
+                id: 2,
+                title: "Apartamentos en Juan Dolio",
+                location: "Juan Dolio",
+                zone: "Juan Dolio",
+                type: "Apartamento",
+                price: "Desde US$133,900",
+                priceValue: 133900,
+                beds: 2,
+                baths: 2,
+                area: "Desde 90 m²",
+                parking: 1,
+                description: "Exclusivo proyecto de apartamentos a pocos metros de la playa. Ideal para inversión o descanso.",
+                features: ["Area Social", "Piscina", "Gimnasio", "Airbnb Friendly"],
+                paymentPlan: {
+                    reserve: "US$1,000",
+                    separation: "10%",
+                    construction: "40%",
+                    delivery: "50%"
+                },
+                images: [
+                    "https://i.postimg.cc/Df9BRzFc/1.jpg",
+                    "https://i.postimg.cc/mZzmd9xJ/2.jpg",
+                    "https://i.postimg.cc/NG3pZ0Yb/4.jpg",
+                    "https://i.postimg.cc/kM0fL59f/5.jpg"
+                ],
+                featured: false
+            },
+            {
+                id: 3,
+                title: "Apartamentos Las Terrenas",
+                location: "Samaná",
+                zone: "Samaná",
+                type: "Apartamento",
+                price: "Desde US$198,750",
+                priceValue: 198750,
+                beds: 2,
+                baths: 2.5,
+                area: "110 m²",
+                parking: 1,
+                description: "Vive la magia de Samaná en un residencial de lujo rodeado de naturaleza y confort.",
+                features: ["Vista a la montaña", "Club de Playa", "Spa", "Rentabilidad garantizada"],
+                paymentPlan: {
+                    reserve: "US$5,000",
+                    separation: "20%",
+                    construction: "20%",
+                    delivery: "60%"
+                },
+                images: [
+                    "https://i.postimg.cc/2jh4b7Rd/6.jpg",
+                    "https://i.postimg.cc/RCKc6L5Q/7.jpg",
+                    "https://i.postimg.cc/2jh4b7RT/8.jpg"
+                ],
+                featured: false
+            }
+        ];
+
+        // Function to create Carousel HTML
+        function createCarousel(images, id) {
+            let slidesHtml = '';
+            let dotsHtml = '';
+            
+            images.forEach((img, index) => {
+                slidesHtml += `<img src="${img}" class="carousel-slide" alt="Propiedad imagen ${index + 1}">`;
+                dotsHtml += `<div class="dot ${index === 0 ? 'active' : ''}" onclick="goToSlide(${id}, ${index})"></div>`;
+            });
+
+            return `
+                <div class="carousel-container group" id="carousel-${id}">
+                    <div class="carousel-track" id="track-${id}">
+                        ${slidesHtml}
+                    </div>
+                    <button class="carousel-nav carousel-prev opacity-0 group-hover:opacity-100" onclick="moveSlide(${id}, -1)">❮</button>
+                    <button class="carousel-nav carousel-next opacity-0 group-hover:opacity-100" onclick="moveSlide(${id}, 1)">❯</button>
+                    <div class="carousel-dots">
+                        ${dotsHtml}
+                    </div>
+                    <div class="absolute top-4 right-4 bg-brand-gold text-white text-xs font-bold px-3 py-1 rounded shadow-md uppercase tracking-wider">
+                        En Venta
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to create Property Card HTML
+        function createCard(property) {
+            const isFeatured = property.featured;
+            const cardClasses = isFeatured ? "lg:col-span-3 lg:flex lg:flex-row bg-white rounded-2xl shadow-xl overflow-hidden property-card border-2 border-brand-gold/30" : "bg-white rounded-2xl shadow-lg overflow-hidden property-card hover:border-brand-gold/50 border border-transparent";
+            
+            // For the featured card, we adjust the layout
+            const contentClasses = isFeatured ? "lg:w-1/2 p-8 flex flex-col justify-center" : "p-6";
+            const carouselWrapperClasses = isFeatured ? "lg:w-1/2 h-[400px] lg:h-auto" : "";
+            
+            // Payment Plan HTML
+            let paymentHtml = '';
+            if (property.paymentPlan) {
+                paymentHtml = `
+                    <div class="mt-4 bg-gray-50 p-3 rounded-lg text-sm border border-gray-100">
+                        <p class="font-semibold text-brand-dark mb-2">Plan de Pago:</p>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-gray-600">
+                            <div>Reserva: <span class="font-bold text-brand-dark">${property.paymentPlan.reserve}</span></div>
+                            <div>Separe: <span class="font-bold text-brand-dark">${property.paymentPlan.separation}</span></div>
+                            <div>Construcción: <span class="font-bold text-brand-dark">${property.paymentPlan.construction}</span></div>
+                            <div>Entrega: <span class="font-bold text-brand-dark">${property.paymentPlan.delivery}</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Features List
+            const featuresHtml = property.features.slice(0, 4).map(f => 
+                `<span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">${f}</span>`
+            ).join('');
+
+            // CTA Text Logic
+            const waText = isFeatured 
+                ? "Hola Ray, me interesa la Villa de Lujo en Cap Cana" 
+                : `Hola Ray, me interesa la propiedad: ${property.title}`;
+            
+            const mainCta = isFeatured ? `<p class="text-brand-gold font-medium italic mb-4 text-center">"${property.cta}"</p>` : '';
+
+            return `
+                <article class="${cardClasses}">
+                    <div class="${carouselWrapperClasses} relative">
+                        ${createCarousel(property.images, property.id)}
+                    </div>
+                    
+                    <div class="${contentClasses}">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-bold tracking-widest uppercase text-brand-gold">${property.zone}</span>
+                            <span class="text-xl font-serif font-bold text-brand-dark">${property.price}</span>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold mb-2 text-brand-dark">${property.title}</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center"><i class="fas fa-map-marker-alt mr-2"></i> ${property.location}</p>
+                        
+                        <div class="flex items-center gap-4 mb-4 text-gray-600 text-sm border-b border-gray-100 pb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-bed"></i> ${property.beds} Hab</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-bath"></i> ${property.baths} Baños</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-ruler-combined"></i> ${property.area}</span>
+                            ${property.parking ? `<span class="flex items-center gap-1"><i class="fas fa-car"></i> ${property.parking}</span>` : ''}
+                        </div>
+
+                        ${isFeatured ? `<div class="mb-4 text-gray-600 leading-relaxed">${property.description}</div>` : ''}
+
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${featuresHtml}
+                        </div>
+
+                        ${paymentHtml}
+                        
+                        ${mainCta}
+
+                        <div class="mt-auto pt-4 flex gap-3">
+                            <a href="https://wa.me/18099868889?text=${encodeURIComponent(waText)}" target="_blank" class="flex-1 btn-primary py-3 rounded text-center font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp"></i> Contactar
+                            </a>
+                            <button class="px-4 py-3 border border-gray-300 rounded hover:bg-gray-50 text-brand-dark transition-colors" onclick="alert('Contacta por WhatsApp para más detalles.')">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Render Functions
+        function renderProperties(propertiesToRender) {
+            const grid = document.getElementById('properties-grid');
+            const noResults = document.getElementById('no-results');
+            
+            grid.innerHTML = '';
+            
+            if (propertiesToRender.length === 0) {
+                grid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+            } else {
+                grid.classList.remove('hidden');
+                noResults.classList.add('hidden');
+                
+                // Sort so featured is first
+                const sortedProps = [...propertiesToRender].sort((a, b) => (b.featured === true) - (a.featured === true));
+                
+                sortedProps.forEach(prop => {
+                    grid.innerHTML += createCard(prop);
+                });
+            }
+        }
+
+        // Filter Logic
+        function filterProperties() {
+            const zone = document.getElementById('filter-zone').value;
+            const type = document.getElementById('filter-type').value;
+            const rooms = document.getElementById('filter-rooms').value;
+
+            const filtered = properties.filter(prop => {
+                const matchZone = zone === 'all' || prop.zone === zone;
+                const matchType = type === 'all' || prop.type === type;
+                
+                let matchRooms = true;
+                if (rooms !== 'all') {
+                    if (rooms === '5') matchRooms = prop.beds >= 5;
+                    else matchRooms = prop.beds == rooms;
+                }
+
+                return matchZone && matchType && matchRooms;
+            });
+
+            renderProperties(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-zone').value = 'all';
+            document.getElementById('filter-type').value = 'all';
+            document.getElementById('filter-rooms').value = 'all';
+            renderProperties(properties);
+        }
+
+        // Carousel Logic
+        const slideIndices = {};
+
+        function initCarousels() {
+            properties.forEach(p => {
+                slideIndices[p.id] = 0;
+            });
+        }
+
+        window.moveSlide = function(propId, step) {
+            const prop = properties.find(p => p.id === propId);
+            const totalSlides = prop.images.length;
+            
+            slideIndices[propId] = (slideIndices[propId] + step + totalSlides) % totalSlides;
+            updateCarousel(propId);
+        }
+
+        window.goToSlide = function(propId, index) {
+            slideIndices[propId] = index;
+            updateCarousel(propId);
+        }
+
+        function updateCarousel(propId) {
+            const track = document.getElementById(`track-${propId}`);
+            const index = slideIndices[propId];
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update dots
+            const container = document.getElementById(`carousel-${propId}`);
+            const dots = container.querySelectorAll('.dot');
+            dots.forEach((dot, i) => {
+                if (i === index) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initCarousels();
+            renderProperties(properties);
+
+            // Event Listeners
+            document.getElementById('btn-search').addEventListener('click', filterProperties);
+            
+            // Mobile Menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth Scroll Offset fix
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Sticky Nav bg change
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) {
+                    nav.classList.add('shadow-md');
+                } else {
+                    nav.classList.remove('shadow-md');
+                }
+            });
+        });
+
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
